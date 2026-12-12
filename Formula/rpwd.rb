@@ -1,25 +1,25 @@
 class Rpwd < Formula
   desc "A Rust-based pwd alternative with advanced display options."
   homepage "https://github.com/masakuni-ito/rpwd"
-  version "0.2.1"
+  version "0.3.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-aarch64-apple-darwin.tar.xz"
-      sha256 "cf021314e226393c1e951a1161946aa4e14c73779cfbe5e32f09e954a0f9f551"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.3.0/rpwd-aarch64-apple-darwin.tar.xz"
+      sha256 "b48f712633c2d415197c7edef054ff07bc6d494419a03f02a8f3d0b847dd5eba"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-x86_64-apple-darwin.tar.xz"
-      sha256 "b123b4941f08891a2c1e30fe3aca55080b7e12dcf9d1dc52fa93466470c16074"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.3.0/rpwd-x86_64-apple-darwin.tar.xz"
+      sha256 "13c1f037eb38733904ca11b60e766241dca038c6253f5b94fe9b3bdca158fe99"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "8f82291a8b6e2a31e063d901c313a677f8f19902fa12626c2494d5e2776dd5e9"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.3.0/rpwd-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "b0b3f82e8bbee687ae18747259822e7bf8268eb4d424c66e42aeeb6bc979715f"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "2a798f0bdaf7efe8bb04eed2ad99273de1631bdfe942300fb18ea622d20a9a35"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.3.0/rpwd-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "e8592627c176596cf22d034b30657a82b5c77d56afb1dbb6088d74e64dea3a26"
     end
   end
   license "MIT"

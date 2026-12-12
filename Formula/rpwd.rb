@@ -1,25 +1,25 @@
 class Rpwd < Formula
   desc "A Rust-based pwd alternative with advanced display options."
   homepage "https://github.com/masakuni-ito/rpwd"
-  version "0.1.6"
+  version "0.2.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.1.6/rpwd-aarch64-apple-darwin.tar.xz"
-      sha256 "c268ac0da296e6aa912c70b568c6ba4281dce07f060a9bbd2e8edade8675a546"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-aarch64-apple-darwin.tar.xz"
+      sha256 "cf021314e226393c1e951a1161946aa4e14c73779cfbe5e32f09e954a0f9f551"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.1.6/rpwd-x86_64-apple-darwin.tar.xz"
-      sha256 "d10967b0c081637dce1caaf767bd914a51be31c3a9e676e8be04ed3fcb778223"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-x86_64-apple-darwin.tar.xz"
+      sha256 "b123b4941f08891a2c1e30fe3aca55080b7e12dcf9d1dc52fa93466470c16074"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.1.6/rpwd-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "6949e675dc35b866bc4611bf408220316c8ee4e74a8b3ab7a45b8c72f4b3a238"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "8f82291a8b6e2a31e063d901c313a677f8f19902fa12626c2494d5e2776dd5e9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.1.6/rpwd-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "ddcf9aa57c9460ed9298674fa7a23d235c89c7532b46731aad75b71dbe0784f6"
+      url "https://github.com/masakuni-ito/rpwd/releases/download/v0.2.1/rpwd-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "2a798f0bdaf7efe8bb04eed2ad99273de1631bdfe942300fb18ea622d20a9a35"
     end
   end
   license "MIT"
@@ -28,7 +28,6 @@ class Rpwd < Formula
     "aarch64-apple-darwin":      {},
     "aarch64-unknown-linux-gnu": {},
     "x86_64-apple-darwin":       {},
-    "x86_64-pc-windows-gnu":     {},
     "x86_64-unknown-linux-gnu":  {},
   }.freeze
 
@@ -48,10 +47,18 @@ class Rpwd < Formula
   end
 
   def install
-    bin.install "rpwd" if OS.mac? && Hardware::CPU.arm?
-    bin.install "rpwd" if OS.mac? && Hardware::CPU.intel?
-    bin.install "rpwd" if OS.linux? && Hardware::CPU.arm?
-    bin.install "rpwd" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "rpwd"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "rpwd"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "rpwd"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "rpwd"
+    end
 
     install_binary_aliases!
 
